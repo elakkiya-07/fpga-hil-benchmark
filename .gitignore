@@ -1,0 +1,24 @@
+# everything the tools generate goes here
+build/
+
+# Vivado / Vitis / simulator leftovers
+.Xil/
+xsim.dir/
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+vivado_pid*
+dfx_runtime.txt
+
+# built files (share these with a GitHub Release, not in git)
+*.bit
+*.xsa
+*.elf
+*.dcp
+
+# test data and results made by the MATLAB scripts
+matlab/*.dat
+matlab/*.mat
+matlab/*.csv
