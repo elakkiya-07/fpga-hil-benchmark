@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Free-running 2-stage pipelined 32-bit adder with AXI4-Stream interfaces.
+// 2-stage pipelined 32-bit adder with AXI4-Stream interfaces.
 //   Input  beat: s_axis_tdata[31:0] = A, [63:32] = B
 //   Output beat: m_axis_tdata[31:0] = A+B, [32] = carry (unsigned), [33] = overflow (signed)
 // Accepts one (A,B) pair per clock; latency = 2 clocks; never drops data under back-pressure.

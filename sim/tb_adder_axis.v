@@ -142,7 +142,7 @@ module tb_adder_axis;
         repeat (2) @(posedge aclk);
 
         // TEST 1: back-to-back inputs, receiver always ready -> must be 1 result per clock
-        $display("--- Test 1: free-running (back-to-back, always ready) ---");
+        $display("--- Test 1: back-to-back, always ready ---");
         sink_mode = 0;
         for (i = 0; i < 16; i = i + 1) send(i, i == 15, 0);
         stop_input;

@@ -113,7 +113,7 @@ Rules your block must follow:
 
 - Give exactly one output for every input, in the same order.
 - Every register must hold its value when `ce` is 0. Otherwise data is lost when the DMA pauses.
-- `tlast` must leave together with the data it came in with.
+- `valid` and `tlast` must leave together with their data. If you add a pipeline register, delay them by one clock too.
 
 If you add more source files, add them in `vivado/create_project.tcl` too, next to
 `adder_axis.v`, and in `sim/run_sim.bat`.
@@ -197,7 +197,7 @@ You should see `OVERALL : PASS`.
 | `no reply` in MATLAB | The board was loaded after the last power-up, and the firewall allows MATLAB |
 | `STOP: missing file` when loading | Finish the Vivado and Vitis steps first |
 | `STOP: ... already exists` | Delete that folder inside `build`, then run the script again |
-| `timing NOT met` | Add pipeline registers to your block, or lower the clock |
+| `timing NOT met` | Add pipeline registers to your block (follow the rules in "Test your own block"), or lower the clock |
 | Critical warnings about DDR `DQS_TO_CLK_DELAY` | These come from the PYNQ-Z2 board settings. The tested build had them too |
 
 ## Limits
