@@ -32,21 +32,25 @@ Everything the tools generate goes into a `build/` folder, which is not stored i
 
 - PYNQ-Z2 board, micro-USB cable and Ethernet cable
 - A laptop with a **1 Gbps** Ethernet port or adapter
-- Windows, with AMD Vivado and Vitis 2025.2
+- Windows or Linux, with AMD Vivado and Vitis 2025.2
 - MATLAB (no extra toolbox is needed)
-- A serial terminal, such as Tera Term
+- A serial terminal, such as Tera Term (Windows) or minicom (Linux)
 
 ## Run the example
 
 Run these from the repo folder, in a terminal where `vivado` and `vitis` are on the PATH.
 
-The `.bat` files look for the tools in `C:\AMDDesignTools\2025.2`. If yours are somewhere
-else, set the folder first (Command Prompt): `set AMD_TOOLS=D:\your\folder\2025.2`
+- **Windows:** the `.bat` files look for the tools in `C:\AMDDesignTools\2025.2`. If yours are
+  somewhere else, set the folder first (Command Prompt): `set AMD_TOOLS=D:\your\folder\2025.2`
+- **Linux:** put the tools on the PATH first, for example
+  `source /tools/Xilinx/2025.2/Vivado/settings64.sh`, and the same file in the `Vitis` folder.
+  To load the board, AMD's USB cable drivers must be installed.
 
 **1. Simulate the block (no board needed)**
 
 ```
-sim\run_sim.bat
+sim\run_sim.bat          (Windows)
+bash sim/run_sim.sh      (Linux)
 ```
 
 You should see `ALL TESTS PASSED`.
@@ -77,7 +81,8 @@ vitis -s vitis/build_app.py
 **5. Load the board**
 
 ```
-scripts\load_board.bat
+scripts\load_board.bat           (Windows)
+bash scripts/load_board.sh       (Linux)
 ```
 
 The terminal should show `listening on UDP port 5001`. Check the link with
@@ -116,7 +121,7 @@ Rules your block must follow:
 - `valid` and `tlast` must leave together with their data. If you add a pipeline register, delay them by one clock too.
 
 If you add more source files, add them in `vivado/create_project.tcl` too, next to
-`adder_axis.v`, and in `sim/run_sim.bat`.
+`adder_axis.v`, and in `sim/run_sim.bat` or `sim/run_sim.sh`.
 
 **2. Update the expected answers.** They are written for the adder in these places:
 
@@ -174,16 +179,24 @@ The speed is limited by the wait for each Ethernet reply, not by the adder. Do n
 the speed of the test block.
 
 These results come from the original project, which uses the same Verilog, C and MATLAB files.
-The build scripts here were written later to recreate that project. The simulation and
-`create_project.tcl` have been run from this repo. `build.tcl`, `build_app.py` and
-`run_vip_sim.bat` have not been run from it yet.
+The build scripts here were written later to recreate that project. What has been run from
+this repo so far:
+
+| Step | Windows 11 | Ubuntu 24.04 (WSL) |
+|---|---|---|
+| Block simulation (`run_sim`) | Passed | Passed |
+| `create_project.tcl` | Passed | Passed |
+| Full-system simulation (`run_vip_sim`) | Not run yet | Passed, 427 results checked |
+| `build.tcl` and `build_app.py` | Not run yet | Not run yet |
+| Loading the board | Not run yet | Not run yet |
 
 ## Full-system simulation (optional)
 
 After `create_project.tcl`, this simulates the Zynq model, the DMA and the test block together:
 
 ```
-sim\run_vip_sim.bat
+sim\run_vip_sim.bat          (Windows)
+bash sim/run_vip_sim.sh      (Linux)
 ```
 
 You should see `OVERALL : PASS`.
@@ -204,7 +217,6 @@ You should see `OVERALL : PASS`.
 
 - Made for the PYNQ-Z2. Another board needs its own Zynq settings in `design_1_bd.tcl`.
 - Each item is 64 bits in and 64 bits out.
-- The load and simulation scripts are for Windows.
 
 ## Third-party parts
 

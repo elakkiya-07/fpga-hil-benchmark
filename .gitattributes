@@ -1,0 +1,4 @@
+# Linux scripts need LF line endings, Windows batch files need CRLF.
+* text=auto
+*.sh  text eol=lf
+*.bat text eol=crlf
